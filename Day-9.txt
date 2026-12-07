@@ -1,0 +1,82 @@
+CREATE DATABASE IF NOT EXISTS datacliq_db;
+USE datacliq_db;
+
+CREATE TABLE jobs (
+    job_id      INT PRIMARY KEY,
+    job_title   VARCHAR(50),
+    company     VARCHAR(50),
+    city        VARCHAR(30),
+    experience  INT,             -- years me
+    salary_lpa  DECIMAL(4,1),    -- Lakh Per Annum
+    skill       VARCHAR(30),
+    job_type    VARCHAR(20)      -- Full-time ya Internship
+);
+
+INSERT INTO jobs (job_id, job_title, company, city, experience, salary_lpa, skill, job_type) VALUES
+(1,  'Data Analyst',     'TCS',       'Delhi',     2,  8.0, 'SQL',      'Full-time'),
+(2,  'Data Analyst',     'Infosys',   'Mumbai',    1,  6.5, 'Excel',    'Full-time'),
+(3,  'Data Analyst',     'Wipro',     'Bengaluru', 3, 12.0, 'Python',   'Full-time'),
+(4,  'Data Analyst',     'Zomato',    'Delhi',     0,  3.0, 'SQL',      'Internship'),
+(5,  'Business Analyst', 'Flipkart',  'Bengaluru', 4, 15.0, 'SQL',      'Full-time'),
+(6,  'Data Scientist',   'Paytm',     'Delhi',     5, 22.0, 'Python',   'Full-time'),
+(7,  'Data Analyst',     'Swiggy',    'Mumbai',    2, 10.0, 'SQL',      'Full-time'),
+(8,  'Data Analyst',     'Ola',       'Bengaluru', 0,  2.5, 'Excel',    'Internship'),
+(9,  'BI Developer',     'Accenture', 'Hyderabad', 3, 14.0, 'Power BI', 'Full-time'),
+(10, 'Data Analyst',     'Deloitte',  'Pune',      2,  9.0, 'Excel',    'Full-time'),
+(11, 'Data Engineer',    'Amazon',    'Bengaluru', 6, 28.0, 'Python',   'Full-time'),
+(12, 'Data Analyst',     'Meesho',    'Mumbai',    0,  3.0, 'SQL',      'Internship'),
+(13, 'Data Analyst',     'Nykaa',     'Delhi',     1,  5.5, 'Excel',    'Full-time'),
+(14, 'Business Analyst', 'HDFC',      'Mumbai',    2, 11.0, 'Excel',    'Full-time'),
+(15, 'Data Analyst',     'Myntra',    'Bengaluru', 2, 13.0, 'SQL',      'Full-time');
+
+SELECT * FROM jobs;
+  
+==========================================================================
+PRACTICE QUESTIONS -- Q1 to Q6
+==========================================================================
+--------------------------------------------------------------------------
+Q1. Sirf Mumbai ki wo jobs dikhao jinki salary 10 LPA se zyada ho.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Q2. Wo jobs dikhao jo Pune YA Hyderabad me hain.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Q3. Wo jobs dikhao jinme skill 'SQL' ya 'Power BI' ho (IN use karo).
+-------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Q4. Wo jobs dikhao jinme experience 2 se 4 saal ke beech ho (dono included).
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Q5. Sab jobs dikhao jo 'Data Analyst' NAHI hain.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+Q6. Full-time jobs dikhao jo Delhi YA Bengaluru me hain
+    aur salary kam se kam 10 LPA ho.
+--------------------------------------------------------------------------
+
+
+==========================================================================
+ CHALLENGE QUESTIONS -- Q7 to Q12
+==========================================================================
+Q7.  Bengaluru ki wo jobs dikhao jisme skill 'SQL' ho aur salary 12 LPA se zyada ho.
+     (Hint: AND)
+ 
+Q8.  Delhi, Mumbai ya Pune ki saari jobs dikhao. IN use karna, OR nahi!
+     (Hint: IN)
+ 
+Q9.  Wo jobs dikhao jinki salary 5 LPA se 10 LPA ke beech hai
+     aur job_type 'Full-time' hai.
+     (Hint: BETWEEN + AND)
+ 
+Q10. Sab jobs dikhao jinme skill 'Excel' NAHI hai.
+     (Hint: NOT, ya <> )
+ 
+Q11. Delhi ya Mumbai ki Data Analyst jobs dikhao jinme experience 1 ya
+     zyada ho. Bracket lagana mat bhoolna!
+     (Hint: Precedence)
+ 
+Q12. (BOSS LEVEL) Wo Full-time jobs dikhao jo Bengaluru, Mumbai ya Delhi
+     me hain, salary 10 se 20 LPA ke beech hai, skill SQL ya Python hai,
+     aur job title 'Data Scientist' NAHI hai.
+     (Hint: IN + BETWEEN + NOT + AND, sab milake!)
+
