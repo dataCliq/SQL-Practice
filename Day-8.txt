@@ -1,0 +1,57 @@
+use datacliq_sql;
+CREATE TABLE products (
+    id           INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    price        INT,
+    category     VARCHAR(30)
+);
+
+-- Data daalo
+INSERT INTO products (id, product_name, price, category) VALUES
+(1, 'Headphones',  1299, 'Electronics'),
+(2, 'Smartwatch',  2499, 'Wearable'),
+(3, 'Phone Cover',  299, 'Accessories'),
+(4, 'Mouse Pad',    500, 'Accessories'),
+(5, 'USB Cable',    199, 'Accessories');
+
+-- Check karo data aa gaya ya nahi
+SELECT * FROM products;
+
+==============================================================
+ PART 2: PRACTICAL QUESTIONS (as shown in the video)
+==============================================================
+
+-- Q1. Saare products ka poora data dikhao.
+
+-- Q2. Sirf product ka naam aur price dikhao.
+
+-- Q3. Kaun se products 500 se zyada ke hain?
+
+-- Q4. Jiska price bilkul 500 hai?
+
+-- Q5. Jinka price 500 nahi hai, wo sab dikhao.
+
+-- Q6. Sirf Electronics category ke products dikhao.
+
+==============================================================
+DATACLIQ CHALLENGE (solve karo aur LinkedIn par post karo)
+==============================================================
+
+Rules:
+1. Neeche ke 4 questions apne aap solve karo (answers neeche hain, pehle khud try karo).
+2. Apni queries aur output ka screenshot LinkedIn par post karo.
+3. DataCliq ko tag karo aur hashtag lagao: #DataCliqSQLChallenge #SQL
+
+--------------------------------------------------------------
+ C1. 1000 se kam price wale products ka naam aur price dikhao.
+--------------------------------------------------------------
+--------------------------------------------------------------
+ C2. 300 ya usse zyada price wale products ka naam aur price dikhao.
+--------------------------------------------------------------
+--------------------------------------------------------------
+ C3. Jinki category 'Accessories' nahi hai, unka naam aur category dikhao.
+--------------------------------------------------------------
+--------------------------------------------------------------
+ C4. Sirf Wearable category ka product dikhao (poora data).
+--------------------------------------------------------------
+
