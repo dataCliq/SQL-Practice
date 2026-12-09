@@ -1,0 +1,64 @@
+-- ============================================================
+-- DATACLIQ SQL SERIES | DAY 11: AGGREGATE FUNCTIONS
+-- ============================================================
+
+-- ---------- SETUP ----------
+CREATE DATABASE IF NOT EXISTS datacliq_sql;
+USE datacliq_sql;
+
+-- Main table 
+DROP TABLE IF EXISTS employees;
+CREATE TABLE employees (
+    emp_name VARCHAR(50),
+    salary   INT
+);
+
+INSERT INTO employees (emp_name, salary) VALUES
+('Rajesh', 80000),
+('Priya',  70000),
+('Aman',   90000),
+('Neha',   85000);
+
+-- Separate small table for the interview question
+DROP TABLE IF EXISTS employees_null;
+CREATE TABLE employees_null (
+    emp_id INT,
+    salary INT
+);
+
+INSERT INTO employees_null (emp_id, salary) VALUES
+(101, 80000),
+(102, NULL),
+(103, 70000),
+(104, NULL);
+
+select * from employees_null;
+
+select count(*) from employees_null;  -- 4
+select count(salary) from employees_null; -- 2
+
+-- ---------- PRACTICAL QUESTIONS ----------
+-- P1 Question 1: Total kitne employees hain?        
+
+-- P2 Question 2: Company ko total salary kitni deni padti hai?      
+
+-- P3 Question 3: Average salary kitni hai?
+
+-- P4 Question 4: Sabse kam aur sabse zyada salary kitni hai?
+
+-- P5 Question 5: Total_Salary aur Avg_Salary dono ek saath dikhao.
+
+-- P6 Poori company ka ek salary summary report banao: count, total, average, minimum aur maximum.
+
+-- ---------- CHALLENGE ANSWERS ----------
+-- C1. 80,000 se zyada salary wale kitne employees hain?
+
+-- C2. Jinki salary 80,000 ya usse kam hai, unki total salary kitni hai?
+
+-- C3. 90,000 se kam salary wale employees me sabse zyada salary kitni hai?
+
+-- C4. Rajesh aur Neha ki average salary kitni hai?
+
+-- C5. Sabse zyada aur sabse kam salary ka difference kitna hai?
+
+-- C6. employees_null table me kitne employees ki salary record nahi hai?
