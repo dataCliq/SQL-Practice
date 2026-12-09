@@ -1,0 +1,209 @@
+-- =====================================================
+-- DataCliq SQL Series | Day 14 | CASE WHEN and IF()
+-- =====================================================
+
+CREATE DATABASE IF NOT EXISTS datacliq_db;
+USE datacliq_db;
+
+DROP TABLE IF EXISTS orders;
+
+CREATE TABLE orders (
+    order_id          INT PRIMARY KEY,
+    customer_name     VARCHAR(50),
+    city              VARCHAR(30),
+    category          VARCHAR(30),
+    amount            INT,
+    delivery_minutes  INT,
+    rating            INT
+);
+
+INSERT INTO orders
+(order_id, customer_name, city, category, amount, delivery_minutes, rating) VALUES
+(1,  'Aarav',  'Delhi',     'Food',        450,  25, 5),
+(2,  'Diya',   'Mumbai',    'Grocery',     1250, 40, 4),
+(3,  'Kabir',  'Bengaluru', 'Electronics', 5200, 55, 3),
+(4,  'Isha',   'Delhi',     'Grocery',     780,  35, 4),
+(5,  'Rohan',  'Pune',      'Food',        220,  50, 2),
+(6,  'Sneha',  'Mumbai',    'Fashion',     2400, 45, 5),
+(7,  'Tanvi',  'Bengaluru', 'Food',        610,  20, 5),
+(8,  'Yash',   'Delhi',     'Electronics', 8900, 60, 3),
+(9,  'Mitali', 'Pune',      'Fashion',     1500, 30, 4),
+(10, 'Harsh',  'Mumbai',    'Food',        150,  65, 1),
+(11, 'Nidhi',  'Bengaluru', 'Grocery',     990,  38, 4),
+(12, 'Zoya',   'Delhi',     'Fashion',     3100, 28, 5);
+
+SELECT * FROM orders;
+
+
+-- =====================================================
+-- PRACTICAL QUESTIONS -- Q1 to Q6
+-- =====================================================
+
+-- -----------------------------------------------------
+-- Q1.
+-- Hinglish: Har order ko 'Big Order' ya 'Small Order' batao.
+--           1000 ya usse zyada amount wala order Big Order hai.
+-- English : Label every order as 'Big Order' or 'Small Order'.
+--           An order with amount 1000 or more is a Big Order.
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Q2.
+-- Hinglish: Har order ka delivery status batao.
+--           30 minute ya kam = 'Fast', 45 minute ya kam = 'On Time',
+--           uske upar = 'Late'.
+-- English : Show the delivery status of every order.
+--           30 minutes or less = 'Fast', 45 minutes or less = 'On Time',
+--           anything above = 'Late'.
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Q3.
+-- Hinglish: Har order ka amount band batao.
+--           5000 ya zyada = 'Premium', 1000 ya zyada = 'Regular',
+--           baaki = 'Budget'. Amount ke hisaab se bade se chhote me dikhao.
+--           (Bonus: conditions ka order ulta karke dekho kya hota hai.)
+-- English : Show the amount band of every order.
+--           5000 or more = 'Premium', 1000 or more = 'Regular',
+--           otherwise = 'Budget'. Sort by amount from highest to lowest.
+--           (Bonus: reverse the order of conditions and see what happens.)
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Q4.
+-- Hinglish: Rating ke hisaab se label do.
+--           5 = 'Excellent', 4 = 'Good', 3 = 'Average', baaki = 'Poor'.
+--           Rating ke hisaab se bade se chhote me dikhao
+--           (same rating me order_id ke hisaab se).
+-- English : Give a label based on rating.
+--           5 = 'Excellent', 4 = 'Good', 3 = 'Average', otherwise = 'Poor'.
+--           Sort by rating from highest to lowest
+--           (use order_id for ties).
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Q5.
+-- Hinglish: Q2 wala delivery status ab nested IF() se banao.
+--           (Result Q2 jaisa hi aana chahiye.)
+-- English : Recreate the delivery status from Q2 using a nested IF().
+--           (The result should match Q2.)
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Q6.
+-- Hinglish: Wo orders dikhao jinki delivery 45 minute se zyada late hui.
+--           Unke liye action batao:
+--           rating 2 ya kam = 'Urgent Call', rating 3 = 'Gentle Reminder',
+--           baaki = 'No Action'.
+--           Sabse zyada late wala order sabse upar dikhao.
+-- English : Show the orders delivered in more than 45 minutes.
+--           Assign an action for each:
+--           rating 2 or less = 'Urgent Call', rating 3 = 'Gentle Reminder',
+--           otherwise = 'No Action'.
+--           Show the most delayed order first.
+-- -----------------------------------------------------
+
+
+-- =====================================================
+-- CHALLENGE QUESTIONS -- Q7 to Q12
+-- =====================================================
+
+-- -----------------------------------------------------
+-- Q7.
+-- Hinglish: Delhi ke orders me rating 4 ya zyada ho to 'Happy', warna 'Unhappy'
+--           dikhao. order_id ke hisaab se sort karo.
+--           (Hint: IF())
+-- English : For Delhi orders, show 'Happy' if rating is 4 or more,
+--           otherwise 'Unhappy'. Sort by order_id.
+--           (Hint: IF())
+-- -----------------------------------------------------
+
+
+
+
+
+-- -----------------------------------------------------
+-- Q8.
+-- Hinglish: Food aur Fashion orders ka size dikhao.
+--           2000 ya zyada = 'Large', 500 ya zyada = 'Medium', baaki = 'Small'.
+--           Amount ke hisaab se bade se chhote me sort karo.
+--           (Hint: CASE WHEN + IN + ORDER BY)
+-- English : Show the size of Food and Fashion orders.
+--           2000 or more = 'Large', 500 or more = 'Medium', otherwise = 'Small'.
+--           Sort by amount from highest to lowest.
+--           (Hint: CASE WHEN + IN + ORDER BY)
+-- -----------------------------------------------------
+
+
+
+
+
+-- -----------------------------------------------------
+-- Q9.
+-- Hinglish: Pune aur Mumbai ke orders me delivery 45 minute se zyada ho to
+--           'Refund Eligible', warna 'No Refund' dikhao.
+--           order_id ke hisaab se sort karo.
+--           (Hint: IF() + IN, dhyan se dekho >, >= nahi)
+-- English : For Pune and Mumbai orders, show 'Refund Eligible' if delivery
+--           took more than 45 minutes, otherwise 'No Refund'.
+--           Sort by order_id.
+--           (Hint: IF() + IN, watch out: > not >=)
+-- -----------------------------------------------------
+
+
+
+
+
+-- -----------------------------------------------------
+-- Q10.
+-- Hinglish: Bengaluru aur Pune ke orders ka feedback dikhao (nested IF() se).
+--           rating 5 = 'Top', rating 4 = 'Good', baaki = 'Needs Improvement'.
+--           Rating bade se chhote me sort karo, tie me order_id se.
+--           (Hint: nested IF() + IN + ORDER BY)
+-- English : Show feedback for Bengaluru and Pune orders (use nested IF()).
+--           rating 5 = 'Top', rating 4 = 'Good', otherwise = 'Needs Improvement'.
+--           Sort by rating from highest to lowest, ties by order_id.
+--           (Hint: nested IF() + IN + ORDER BY)
+-- -----------------------------------------------------
+
+
+
+
+
+-- -----------------------------------------------------
+-- Q11.
+-- Hinglish: 1000 ya zyada amount wale orders ka customer mood dikhao.
+--           rating 5 AND delivery 30 minute ya kam = 'Super Happy',
+--           rating 4 ya zyada = 'Happy', rating 3 = 'Neutral',
+--           baaki = 'Unhappy'.
+--           order_id ke hisaab se sort karo.
+--           (Hint: CASE WHEN + AND, order ka dhyan rakho)
+-- English : Show the customer mood for orders with amount 1000 or more.
+--           rating 5 AND delivery 30 minutes or less = 'Super Happy',
+--           rating 4 or more = 'Happy', rating 3 = 'Neutral',
+--           otherwise = 'Unhappy'.
+--           Sort by order_id.
+--           (Hint: CASE WHEN + AND, mind the order of conditions)
+-- -----------------------------------------------------
+
+
+
+
+
+-- -----------------------------------------------------
+-- Q12. (BOSS LEVEL)
+-- Hinglish: Rating 4 ya zyada wale orders me tier aur speed dikhao.
+--           Tier: 5000 ya zyada = 'Platinum', 2000 ya zyada = 'Gold',
+--           1000 ya zyada = 'Silver', baaki = 'Standard'.
+--           Speed: delivery 30 minute ya kam = 'Fast', warna 'Delayed'.
+--           Amount ke hisaab se bade se chhote me sort karo
+--           aur sirf top 5 dikhao.
+--           (Hint: CASE WHEN + IF() + WHERE + ORDER BY + LIMIT)
+-- English : For orders with rating 4 or more, show the tier and speed.
+--           Tier: 5000 or more = 'Platinum', 2000 or more = 'Gold',
+--           1000 or more = 'Silver', otherwise = 'Standard'.
+--           Speed: delivery 30 minutes or less = 'Fast', otherwise 'Delayed'.
+--           Sort by amount from highest to lowest
+--           and show only the top 5.
+--           (Hint: CASE WHEN + IF() + WHERE + ORDER BY + LIMIT)
+-- -----------------------------------------------------
