@@ -1,0 +1,64 @@
+-- =====================================================
+-- DataCliq SQL Series | Day 15 | SQL String Functions
+-- =====================================================
+
+SET NAMES utf8mb4;
+-- UTF8MB4 is a character encoding that supports almost all Unicode characters, including:
+-- - English alphabets (A–Z)
+-- - Numbers (0–9)
+-- - Hindi and other languages
+-- - Special symbols (₹, ©, ™)
+-- - Emojis (😀, 🚀, ❤️)
+
+CREATE DATABASE IF NOT EXISTS datacliq_db
+    DEFAULT CHARACTER SET utf8mb4;
+USE datacliq_db;
+
+DROP TABLE IF EXISTS customers;
+
+CREATE TABLE customers (
+    customer_id  INT PRIMARY KEY,
+    first_name   VARCHAR(30),
+    last_name    VARCHAR(30),
+    email        VARCHAR(60),
+    phone        VARCHAR(15),
+    city         VARCHAR(30),
+    nickname     VARCHAR(30)
+) DEFAULT CHARSET = utf8mb4;
+
+INSERT INTO customers
+(customer_id, first_name, last_name, email, phone, city, nickname) VALUES
+(1,  '  rahul  ', 'SHARMA',  'Rahul.Sharma@Mail.com',  '9810011111', 'delhi',     'Rahul😊'),
+(2,  'PRIYA',     'verma',   'priya.verma@mail.com',   '9820022222', 'MUMBAI',    NULL),
+(3,  ' aman',     'Gupta ',  'AMAN.GUPTA@MAIL.COM',    '9830033333', 'Bengaluru', 'Amu'),
+(4,  'neha  ',    ' kapoor', 'neha.kapoor@mail.com',   '9840044444', 'pune',      'Neha🔥'),
+(5,  'KARAN',     'MEHTA',   'karan.mehta@mail.com',   '9850055555', 'Delhi',     NULL),
+(6,  'sana',      'khan',    'Sana.Khan@Mail.com',     '9860066666', 'mumbai',    'Sani'),
+(7,  ' Vikram',   'singh ',  'vikram.singh@mail.com',  '9870077777', 'PUNE',      'Vicky🚀'),
+(8,  'ananya',    'ROY',     'ANANYA.ROY@MAIL.COM',    '9880088888', 'bengaluru', 'Anu'),
+(9,  'ISHA',      ' nair',   'isha.nair@mail.com',     '9890099999', 'Delhi',     'Isha😊'),
+(10, 'rohit',     'JAIN',    'Rohit.Jain@Mail.com',    '9900011111', 'mumbai',    NULL);
+
+SELECT * FROM customers;
+
+-- =====================================================
+-- PRACTICAL QUESTIONS (Q1 to Q6)
+-- =====================================================
+
+-- Q1. City capital me, email small letters me
+-- Q2. Extra spaces hatao aur full_name banao
+-- Q3. Label: first_name - nickname - city (CONCAT_WS)
+-- Q4. Phone masking (9899XXXXXXX)
+-- Q5. Proper-case naam
+-- Q6. Emoji wale nicknames: bytes vs characters
+
+-- =====================================================
+-- CHALLENGE ANSWERS (SIRF REFERENCE KE LIYE, C1 to C6)
+-- =====================================================
+
+-- C1 Delhi aur Pune ke customers dikhao (city kisi bhi case me ho). Dikhao: customer_id, cleaned first_name aur city capital me.
+-- C2 Naam 'Lastname, Firstname' format me dikhao (spaces hatake, CONCAT_WS() se).
+-- C3 Har customer ka city code dikhao: city ke pehle 3 letters capital me.
+-- C4 Wo customers dikhao jinke first_name me extra spaces hain, aur batao kitne extra spaces hain.
+-- C5 Un nicknames ko dikhao jo NULL nahi hain aur jinki character length 4 ya kam hai. Character length aur capital version bhi dikhao.
+-- C6 (Boss level) Un customers ke liye jinka nickname NULL hai, ek display_text banao: proper-case first name | city capital me | masked phone (pehle 4 digits + XXXXXX). Separator ' | '.
