@@ -1,0 +1,92 @@
+CREATE DATABASE IF NOT EXISTS datacliq_db;
+USE datacliq_db;
+ 
+DROP TABLE IF EXISTS employees;
+ 
+CREATE TABLE employees (
+    emp_id      INT PRIMARY KEY,
+    emp_name    VARCHAR(50),
+    department  VARCHAR(30),
+    city        VARCHAR(30),
+    salary      INT
+);
+ 
+INSERT INTO employees (emp_id, emp_name, department, city, salary) VALUES
+(1,  'Rajesh',   'IT',      'Delhi',     95000),
+(2,  'Priya',    'HR',      'Mumbai',    85000),
+(3,  'Aman',     'Sales',   'Bengaluru', 72000),
+(4,  'Rajiv',    'IT',      'Delhi',     68000),
+(5,  'Rajkumar', 'Finance', 'Mumbai',    60000),
+(6,  'Swaraj',   'Sales',   'Pune',      55000),
+(7,  'Dhanraj',  'Finance', 'Delhi',     71000),
+(8,  'Mahiraj',  'HR',      'Bengaluru', 52000),
+(9,  'Suraj',    'IT',      'Mumbai',    69000),
+(10, 'Neeraj',   'Sales',   'Delhi',     65000),
+(11, 'Rajan',    'IT',      'Bengaluru', 70000),
+(12, 'Rajat',    'Finance', 'Pune',      62000),
+(13, 'IndiRaj',  'HR',      'Mumbai',    58000),
+(14, 'SonaRaj',  'Sales',   'Bengaluru', 50000),
+(15, 'Rojan',    'IT',      'Delhi',     67000),
+(16, 'Rujit',    'Finance', 'Pune',      64000),
+(17, 'Raja',     'HR',      'Delhi',     48000),
+(18, 'Raju',     'Sales',   'Mumbai',    54000),
+(19, 'Rohit',    'IT',      'Bengaluru', 66000),
+(20, 'Anjali',   'Finance', 'Mumbai',    63000);
+ 
+SELECT * FROM employees;
+
+
+==========================================================================
+PRACTICE QUESTIONS -- Q1 to Q6
+==========================================================================
+
+--------------------------------------------------------------------------
+Q1. Wo employees dikhao jinka naam 'S' se start hota hai.
+--------------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+Q2. Wo employees dikhao jinke naam me exactly 5 letters hain aur naam 'R' se start hota hai.
+--------------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+Q3. Wo IT department ke employees dikhao jinke naam me 'Raj' aata hai.
+--------------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+Q4. Top 5 highest paid employees dikhao.
+--------------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+Q5. Jinke naam me 'Raj' NAHI hai, unko salary ke hisaab se bade se chhote me dikhao.
+--------------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+Q6. Salary ke hisaab se (bade se chhote) Page 2 dikhao, 5 records per page.
+--------------------------------------------------------------------------
+
+
+==========================================================================
+CHALLENGE QUESTIONS -- Q7 to Q12
+==========================================================================
+
+Q7.  Wo employees dikhao jinka naam 'n' pe khatam hota hai.
+     (Hint: % pehle lagana hai)
+ 
+Q8.  Wo employees dikhao jinke naam me exactly 4 letters hain.
+     (Hint: 4 underscore)
+ 
+Q9.  Jinki salary 60,000 se zyada hai unko naam ke hisaab se A to Z me
+     sort karo aur sirf pehle 5 dikhao.
+     (Hint: WHERE + ORDER BY + LIMIT)
+ 
+Q10. Mumbai ke wo employees dikhao jinke naam me 'Raj' hai, salary ke
+     hisaab se bade se chhote me.
+     (Hint: LIKE + AND + ORDER BY)
+ 
+Q11. Sabse kam salary wale 3 employees dikhao.
+     (Hint: ASC + LIMIT)
+ 
+Q12. (BOSS LEVEL) Wo employees dikhao jinka naam 'R' se start NAHI hota,
+     salary ke hisaab se bade se chhote me sort karo, aur Page 2 dikhao
+     jahan har page me 3 records hon.
+     (Hint: NOT LIKE + ORDER BY + LIMIT + OFFSET)
