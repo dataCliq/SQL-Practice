@@ -1,0 +1,74 @@
+-- ============================================================
+-- DATACLIQ SQL SERIES | DAY 12: DISTINCT
+-- Practical Questions + Challenge Questions
+-- ============================================================
+
+-- ------------------------------------------------------------
+-- SETUP
+-- ------------------------------------------------------------
+CREATE DATABASE IF NOT EXISTS datacliq_sql;
+USE datacliq_sql;
+
+DROP TABLE IF EXISTS customers;
+CREATE TABLE customers (
+    customer_id   INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    email         VARCHAR(100) UNIQUE,
+    city          VARCHAR(50),
+    state         VARCHAR(50),
+    total_spent   INT
+);
+
+INSERT INTO customers (customer_id, customer_name, email, city, state, total_spent) VALUES
+(1,  'Riya',   'riya@gmail.com',   'Delhi',     'Delhi',       12000),
+(2,  'Aman',   'aman@gmail.com',   'Mumbai',    'Maharashtra',  8500),
+(3,  'Neha',   'neha@gmail.com',   'Delhi',     'Delhi',       15000),
+(4,  'Rajesh', 'rajesh@gmail.com', 'Bengaluru', 'Karnataka',    6000),
+(5,  'Priya',  'priya@gmail.com',  'Mumbai',    'Maharashtra',  9500),
+(6,  'Karan',  'karan@gmail.com',  'Pune',      'Maharashtra',  7000),
+(7,  'Sneha',  'sneha@gmail.com',  'Bengaluru', 'Karnataka',   11000),
+(8,  'Vikram', 'vikram@gmail.com', 'Delhi',     'Delhi',        5000),
+(9,  'Anjali', 'anjali@gmail.com', 'Pune',      'Maharashtra', 13000),
+(10, 'Rohan',  'rohan@gmail.com',  'Mumbai',    'Maharashtra', 10000);
+
+SELECT * FROM customers;
+
+
+-- ============================================================
+-- PART A: PRACTICAL QUESTIONS (WITH ANSWERS)
+-- ============================================================
+
+-- Q1. Display the list of unique cities where our customers live.
+
+-- Q2. Display the unique combinations of city and state.
+
+-- Q3. Which unique cities have customers who spent more than 10000?
+
+-- Q4. How many unique cities do we have in the state of Maharashtra?
+
+-- Q5. Display the unique states of customers whose total spend is between 6000 and 9000 (inclusive).
+
+-- Q6. Create a customer summary report showing total customers, unique cities,
+--     unique states, total revenue and average spend per customer.
+
+-- ============================================================
+-- PART B: CHALLENGE QUESTIONS (SOLVE ON YOUR OWN)
+-- ============================================================
+
+-- C1. Display the unique cities of customers who do NOT live in Delhi or Pune.
+
+-- C2. Display the unique cities in Maharashtra where customers have spent 10000 or more.
+
+-- C3. How many unique cities have customers who spent less than 8000?
+
+-- C4. How many duplicate city entries exist in the customers table?
+--     (Total city entries minus unique cities.)
+
+-- C5. For each city, display the number of customers and the total amount spent.
+--     Name the columns customer_count and city_total.
+
+-- C6. Among customers living in Mumbai, Pune or Bengaluru, display the number of
+--     unique states and the highest amount spent.
+--     Name the columns states_count and highest_spend.
+
+
