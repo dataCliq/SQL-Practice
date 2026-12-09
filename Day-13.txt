@@ -1,0 +1,69 @@
+-- =====================================================
+-- DataCliq SQL Series | Day 13 | Handling NULL Values
+-- =====================================================
+
+CREATE DATABASE IF NOT EXISTS datacliq_db;
+USE datacliq_db;
+
+DROP TABLE IF EXISTS leads;
+
+CREATE TABLE leads (
+    lead_id     INT PRIMARY KEY,
+    lead_name   VARCHAR(50),
+    city        VARCHAR(30),
+    course      VARCHAR(30),
+    email       VARCHAR(60),
+    phone       VARCHAR(15),
+    alt_phone   VARCHAR(15),
+    fee_quoted  INT,
+    discount    INT
+);
+
+INSERT INTO leads
+(lead_id, lead_name, city, course, email, phone, alt_phone, fee_quoted, discount) VALUES
+(1,  'Neha Sharma',  'Delhi',     'Power BI',       'neha@mail.com',   '9810011111', NULL,         12000, 1000),
+(2,  'Karan Mehta',  'Mumbai',    'Advanced Excel', NULL,              '9820022222', '9820033333', 9000,  NULL),
+(3,  'Simran Kaur',  'Delhi',     'Power BI',       'simran@mail.com', NULL,         '9830044444', 12000, 2000),
+(4,  'Vikram Singh', 'Pune',      'SQL',            NULL,              NULL,         NULL,         8000,  NULL),
+(5,  'Pooja Verma',  'Delhi',     'Advanced Excel', 'pooja@mail.com',  '9840055555', NULL,         9000,  500),
+(6,  'Rahul Jain',   'Mumbai',    'Power BI',       'rahul@mail.com',  NULL,         '9850066666', 12000, NULL),
+(7,  'Ananya Roy',   'Bengaluru', 'SQL',            'ananya@mail.com', '9860077777', '9860088888', 8000,  0),
+(8,  'Imran Khan',   'Delhi',     'SQL',            NULL,              '9870099999', NULL,         8000,  800),
+(9,  'Meera Nair',   'Bengaluru', 'Power BI',       'meera@mail.com',  NULL,         NULL,         12000, 1500),
+(10, 'Arjun Patel',  'Pune',      'Advanced Excel', 'arjun@mail.com',  '9880012121', NULL,         9000,  NULL),
+(11, 'Sana Ali',     'Mumbai',    'SQL',            '',                '9890013131', NULL,         8000,  400),
+(12, 'Deepak Yadav', 'Delhi',     'Power BI',       'deepak@mail.com', '9900014141', '9900015151', 12000, 1000);
+
+SELECT * FROM leads;
+
+-- =====================================================
+-- PRACTICAL QUESTIONS (Q1 to Q6)
+-- =====================================================
+
+-- Q1. Missing email wale leads
+
+-- Q2. Email maujood wale leads
+
+-- Q3. Phone aur alt_phone dono missing
+
+-- Q4. Final fee (NULL discount = 0)
+
+-- Q5. Contact: phone, phir alt_phone, phir 'No Contact'
+
+-- Q6. Email missing, par kam se kam ek phone number maujood
+
+-- =====================================================
+-- CHALLENGE ANSWERS (SIRF REFERENCE KE LIYE, C1 to C6)
+-- =====================================================
+
+-- C1. Un leads ko dikhao jinke paas alt_phone hai.
+
+-- C2. Pune ke wo leads dikhao jinki email missing hai.
+
+-- C3. Un leads ko dikhao jinka discount NULL hai (lead_name aur fee_quoted).
+
+-- C4. Power BI leads ka final fee dikhao (NULL discount = 0), final fee ke hisaab se bade se chhote me. Tie me lead_id se sort karo.
+
+-- C5. Delhi ke leads ka best contact dikhao. Pehle alt_phone, phir phone, warna 'No Contact'.
+
+-- C6. Un leads ko dikhao jinka phone aur alt_phone dono missing hain, email maujood hai, aur final fee (NULL discount = 0) 10000 se zyada hai.
